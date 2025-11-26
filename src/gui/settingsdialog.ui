@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>SettingsDialog</class>
+ <widget class="QDialog" name="SettingsDialog">
+  <property name="windowTitle">
+   <string>系统设置</string>
+  </property>
+  <layout class="QVBoxLayout" name="verticalLayout">
+   <item>
+    <widget class="QGroupBox" name="groupBox_paths">
+     <property name="title">
+      <string>默认路径</string>
+     </property>
+     <layout class="QGridLayout" name="gridLayout_paths">
+      <item row="0" column="0"><widget class="QLabel" name="label_src"><property name="text"><string>默认源目录:</string></property></widget></item>
+      <item row="0" column="1"><widget class="QLineEdit" name="defaultSrcEdit"/></item>
+      <item row="1" column="0"><widget class="QLabel" name="label_tgt"><property name="text"><string>默认目标目录:</string></property></widget></item>
+      <item row="1" column="1"><widget class="QLineEdit" name="defaultTgtEdit"/></item>
+     </layout>
+    </widget>
+   </item>
+   <item>
+    <widget class="QGroupBox" name="groupBox_log">
+     <property name="title">
+      <string>日志策略</string>
+     </property>
+     <layout class="QGridLayout" name="gridLayout_log">
+      <item row="0" column="0"><widget class="QLabel" name="label_logdays"><property name="text"><string>日志保留天数:</string></property></widget></item>
+      <item row="0" column="1"><widget class="QSpinBox" name="logKeepDaysSpin"><property name="minimum"><number>0</number></property><property name="maximum"><number>365</number></property><property name="value"><number>30</number></property></widget></item>
+     </layout>
+    </widget>
+   </item>
+   <item>
+    <widget class="QGroupBox" name="groupBox_conc">
+     <property name="title">
+      <string>并发度</string>
+     </property>
+     <layout class="QGridLayout" name="gridLayout_conc">
+      <item row="0" column="0"><widget class="QLabel" name="label_threads"><property name="text"><string>工作线程数:</string></property></widget></item>
+      <item row="0" column="1"><widget class="QSpinBox" name="concurrencySpin"><property name="minimum"><number>1</number></property><property name="maximum"><number>32</number></property><property name="value"><number>4</number></property></widget></item>
+     </layout>
+    </widget>
+   </item>
+   <item>
+    <layout class="QHBoxLayout" name="horizontalLayout_buttons">
+     <item><spacer name="horizontalSpacer"><property name="orientation"><enum>Qt::Horizontal</enum></property><property name="sizeHint" stdset="0"><size><width>40</width><height>20</height></size></property></spacer></item>
+     <item><widget class="QPushButton" name="btnOk"><property name="text"><string>确定</string></property></widget></item>
+     <item><widget class="QPushButton" name="btnCancel"><property name="text"><string>取消</string></property></widget></item>
+    </layout>
+   </item>
+  </layout>
+ </widget>
+ <resources/>
+ <connections/>
+</ui>

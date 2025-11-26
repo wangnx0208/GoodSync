@@ -1,0 +1,716 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>MainWindow</class>
+ <widget class="QMainWindow" name="MainWindow">
+  <property name="geometry">
+   <rect>
+    <x>100</x>
+    <y>100</y>
+    <width>1200</width>
+    <height>800</height>
+   </rect>
+  </property>
+  <property name="windowTitle">
+   <string>GoodSync - 文件同步工具</string>
+  </property>
+  <widget class="QWidget" name="centralWidget">
+   <layout class="QVBoxLayout" name="verticalLayout_main">
+    <property name="spacing">
+     <number>0</number>
+    </property>
+    <property name="leftMargin">
+     <number>0</number>
+    </property>
+    <property name="topMargin">
+     <number>0</number>
+    </property>
+    <property name="rightMargin">
+     <number>0</number>
+    </property>
+    <property name="bottomMargin">
+     <number>0</number>
+    </property>
+    
+    <!-- 使用StackedWidget实现两级界面 -->
+    <item>
+     <widget class="QStackedWidget" name="stackedWidget">
+      <property name="currentIndex">
+       <number>0</number>
+      </property>
+      
+      <!-- ========== 页面0: 任务列表视图 ========== -->
+      <widget class="QWidget" name="page_taskList">
+       <layout class="QVBoxLayout" name="verticalLayout_taskList">
+        <property name="spacing">
+         <number>15</number>
+        </property>
+        <property name="leftMargin">
+         <number>20</number>
+        </property>
+        <property name="topMargin">
+         <number>20</number>
+        </property>
+        <property name="rightMargin">
+         <number>20</number>
+        </property>
+        <property name="bottomMargin">
+         <number>20</number>
+        </property>
+        
+        <!-- 标题栏 -->
+        <item>
+         <layout class="QHBoxLayout" name="horizontalLayout_header">
+          <item>
+           <widget class="QLabel" name="label_title">
+            <property name="text">
+             <string>同步任务管理</string>
+            </property>
+            <property name="styleSheet">
+             <string>font-size: 20pt; font-weight: bold;</string>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <spacer name="horizontalSpacer_title">
+            <property name="orientation">
+             <enum>Qt::Horizontal</enum>
+            </property>
+           </spacer>
+          </item>
+          <item>
+           <widget class="QPushButton" name="settingsBtn">
+            <property name="text">
+             <string>设置</string>
+            </property>
+            <property name="minimumSize">
+             <size>
+              <width>100</width>
+              <height>35</height>
+             </size>
+            </property>
+           </widget>
+          </item>
+         </layout>
+        </item>
+        
+        <!-- 操作按钮栏 -->
+        <item>
+         <layout class="QHBoxLayout" name="horizontalLayout_taskButtons">
+          <item>
+           <widget class="QPushButton" name="createTaskBtn">
+            <property name="text">
+             <string>新建任务</string>
+            </property>
+            <property name="minimumSize">
+             <size>
+              <width>130</width>
+              <height>40</height>
+             </size>
+            </property>
+            <property name="styleSheet">
+             <string>font-size: 11pt;</string>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QPushButton" name="editTaskBtn">
+            <property name="text">
+             <string>编辑任务</string>
+            </property>
+            <property name="minimumSize">
+             <size>
+              <width>130</width>
+              <height>40</height>
+             </size>
+            </property>
+            <property name="styleSheet">
+             <string>font-size: 11pt;</string>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QPushButton" name="deleteTaskBtn">
+            <property name="text">
+             <string>删除任务</string>
+            </property>
+            <property name="minimumSize">
+             <size>
+              <width>130</width>
+              <height>40</height>
+             </size>
+            </property>
+            <property name="styleSheet">
+             <string>font-size: 11pt;</string>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QPushButton" name="refreshTasksBtn">
+            <property name="text">
+             <string>刷新</string>
+            </property>
+            <property name="minimumSize">
+             <size>
+              <width>100</width>
+              <height>40</height>
+             </size>
+            </property>
+            <property name="styleSheet">
+             <string>font-size: 11pt;</string>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <spacer name="horizontalSpacer_buttons">
+            <property name="orientation">
+             <enum>Qt::Horizontal</enum>
+            </property>
+           </spacer>
+          </item>
+         </layout>
+        </item>
+        
+        <!-- 任务列表表格 -->
+        <item>
+         <widget class="QTableWidget" name="taskTable">
+         <property name="alternatingRowColors">
+          <bool>true</bool>
+         </property>
+         <property name="selectionBehavior">
+          <enum>QAbstractItemView::SelectRows</enum>
+         </property>
+         <property name="selectionMode">
+          <enum>QAbstractItemView::SingleSelection</enum>
+         </property>
+         <column>
+          <property name="text">
+           <string>任务名称</string>
+          </property>
+         </column>
+         <column>
+          <property name="text">
+           <string>源目录</string>
+          </property>
+         </column>
+         <column>
+          <property name="text">
+           <string>目标目录</string>
+          </property>
+         </column>
+         <column>
+          <property name="text">
+           <string>同步模式</string>
+          </property>
+         </column>
+         <column>
+          <property name="text">
+           <string>上次同步</string>
+          </property>
+         </column>
+        </widget>
+       </item>
+        
+        <!-- 提示信息 -->
+        <item>
+         <widget class="QLabel" name="label_hint">
+          <property name="text">
+           <string>提示：双击任务行进入任务详情，查看和执行同步操作</string>
+          </property>
+          <property name="styleSheet">
+           <string>color: #666; font-size: 10pt; padding: 10px;</string>
+          </property>
+         </widget>
+        </item>
+       </layout>
+      </widget>
+      
+      <!-- ========== 页面1: 任务详情视图 ========== -->
+      <widget class="QWidget" name="page_taskDetail">
+       <layout class="QVBoxLayout" name="verticalLayout_taskDetail">
+        <property name="spacing">
+         <number>12</number>
+        </property>
+        <property name="leftMargin">
+         <number>20</number>
+        </property>
+        <property name="topMargin">
+         <number>20</number>
+        </property>
+        <property name="rightMargin">
+         <number>20</number>
+        </property>
+        <property name="bottomMargin">
+         <number>20</number>
+        </property>
+        
+        <!-- 顶部导航栏 -->
+        <item>
+         <layout class="QHBoxLayout" name="horizontalLayout_detailHeader">
+          <item>
+           <widget class="QPushButton" name="backBtn">
+            <property name="text">
+             <string>返回任务列表</string>
+            </property>
+            <property name="minimumSize">
+             <size>
+              <width>140</width>
+              <height>35</height>
+             </size>
+            </property>
+            <property name="styleSheet">
+             <string>font-size: 11pt;</string>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QLabel" name="taskNameLabel">
+            <property name="text">
+             <string>任务名称</string>
+            </property>
+            <property name="styleSheet">
+             <string>font-size: 16pt; font-weight: bold; margin-left: 20px;</string>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <spacer name="horizontalSpacer_detailHeader">
+            <property name="orientation">
+             <enum>Qt::Horizontal</enum>
+            </property>
+           </spacer>
+          </item>
+         </layout>
+        </item>
+        
+        <!-- 任务信息卡片 -->
+        <item>
+         <widget class="QGroupBox" name="groupBox_taskInfo">
+          <property name="title">
+           <string>任务信息</string>
+          </property>
+          <property name="styleSheet">
+           <string>QGroupBox { font-weight: bold; }</string>
+          </property>
+          <layout class="QGridLayout" name="gridLayout_taskInfo">
+           <item row="0" column="0">
+            <widget class="QLabel" name="label_source">
+             <property name="text">
+              <string>源目录：</string>
+             </property>
+            </widget>
+           </item>
+           <item row="0" column="1">
+            <widget class="QLabel" name="sourceLabel">
+             <property name="text">
+              <string>-</string>
+             </property>
+             <property name="wordWrap">
+              <bool>true</bool>
+             </property>
+            </widget>
+           </item>
+           <item row="1" column="0">
+            <widget class="QLabel" name="label_target">
+             <property name="text">
+              <string>目标目录：</string>
+             </property>
+            </widget>
+           </item>
+           <item row="1" column="1">
+            <widget class="QLabel" name="targetLabel">
+             <property name="text">
+              <string>-</string>
+             </property>
+             <property name="wordWrap">
+              <bool>true</bool>
+             </property>
+            </widget>
+           </item>
+           <item row="2" column="0">
+            <widget class="QLabel" name="label_mode">
+             <property name="text">
+              <string>同步模式：</string>
+             </property>
+            </widget>
+           </item>
+           <item row="2" column="1">
+            <widget class="QLabel" name="modeLabel">
+             <property name="text">
+              <string>单向同步</string>
+             </property>
+            </widget>
+           </item>
+           <item row="3" column="0">
+            <widget class="QLabel" name="label_lastSync">
+             <property name="text">
+              <string>上次同步：</string>
+             </property>
+            </widget>
+           </item>
+           <item row="3" column="1">
+            <widget class="QLabel" name="lastSyncLabel">
+             <property name="text">
+              <string>从未同步</string>
+             </property>
+            </widget>
+           </item>
+          </layout>
+         </widget>
+        </item>
+        
+        <!-- 操作按钮区 -->
+        <item>
+         <layout class="QHBoxLayout" name="horizontalLayout_operations">
+          <item>
+           <widget class="QPushButton" name="runTaskBtn">
+            <property name="text">
+             <string>运行同步</string>
+            </property>
+            <property name="minimumSize">
+             <size>
+              <width>130</width>
+              <height>45</height>
+             </size>
+            </property>
+            <property name="styleSheet">
+             <string>font-size: 12pt; font-weight: bold;</string>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QPushButton" name="previewBtn">
+            <property name="text">
+             <string>预览差异</string>
+            </property>
+            <property name="minimumSize">
+             <size>
+              <width>130</width>
+              <height>45</height>
+             </size>
+            </property>
+            <property name="styleSheet">
+             <string>font-size: 12pt;</string>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QPushButton" name="analyzeConflictsBtn">
+            <property name="text">
+             <string>分析冲突</string>
+            </property>
+            <property name="minimumSize">
+             <size>
+              <width>130</width>
+              <height>45</height>
+             </size>
+            </property>
+            <property name="styleSheet">
+             <string>font-size: 12pt;</string>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QPushButton" name="stopSyncBtn">
+            <property name="text">
+             <string>停止</string>
+            </property>
+            <property name="minimumSize">
+             <size>
+              <width>100</width>
+              <height>45</height>
+             </size>
+            </property>
+            <property name="styleSheet">
+             <string>font-size: 12pt;</string>
+            </property>
+            <property name="visible">
+             <bool>false</bool>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <spacer name="horizontalSpacer_operations">
+            <property name="orientation">
+             <enum>Qt::Horizontal</enum>
+            </property>
+           </spacer>
+          </item>
+         </layout>
+        </item>
+        
+        <!-- 状态和进度 -->
+        <item>
+         <layout class="QHBoxLayout" name="horizontalLayout_status">
+          <item>
+           <widget class="QLabel" name="statusLabel">
+            <property name="text">
+             <string>就绪</string>
+            </property>
+            <property name="styleSheet">
+             <string>font-size: 11pt; padding: 5px;</string>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QProgressBar" name="progressBar">
+            <property name="value">
+             <number>0</number>
+            </property>
+            <property name="minimumHeight">
+             <number>25</number>
+            </property>
+           </widget>
+          </item>
+         </layout>
+        </item>
+        
+        <!-- 结果显示区（使用标签页） -->
+        <item>
+         <widget class="QTabWidget" name="tabWidget">
+          <property name="currentIndex">
+           <number>0</number>
+          </property>
+          
+          <!-- Tab1: 同步结果 -->
+          <widget class="QWidget" name="tab_preview">
+           <attribute name="title">
+            <string>同步结果</string>
+           </attribute>
+           <layout class="QVBoxLayout" name="verticalLayout_preview">
+            <item>
+             <widget class="QTableWidget" name="fileTable">
+              <property name="alternatingRowColors">
+               <bool>true</bool>
+              </property>
+              <property name="selectionBehavior">
+               <enum>QAbstractItemView::SelectRows</enum>
+              </property>
+              <property name="contextMenuPolicy">
+               <enum>Qt::CustomContextMenu</enum>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <layout class="QHBoxLayout" name="horizontalLayout_exportButtons">
+              <item>
+               <spacer name="horizontalSpacer_export">
+                <property name="orientation">
+                 <enum>Qt::Horizontal</enum>
+                </property>
+               </spacer>
+              </item>
+              <item>
+               <widget class="QPushButton" name="loadReportBtn">
+                <property name="text">
+                 <string>加载报告</string>
+                </property>
+               </widget>
+              </item>
+              <item>
+               <widget class="QPushButton" name="exportCsvBtn">
+                <property name="text">
+                 <string>导出CSV</string>
+                </property>
+               </widget>
+              </item>
+              <item>
+               <widget class="QPushButton" name="exportJsonBtn">
+                <property name="text">
+                 <string>导出JSON</string>
+                </property>
+               </widget>
+              </item>
+             </layout>
+            </item>
+           </layout>
+          </widget>
+      
+          <!-- Tab2: 冲突处理 -->
+          <widget class="QWidget" name="tab_conflicts">
+           <attribute name="title">
+            <string>冲突处理</string>
+           </attribute>
+           <layout class="QVBoxLayout" name="verticalLayout_conflicts">
+            <item>
+             <widget class="QLabel" name="label_conflictHelp">
+              <property name="text">
+               <string>说明：这里可以为每个冲突文件单独选择处理策略（覆盖任务中的默认策略）</string>
+              </property>
+              <property name="styleSheet">
+               <string>color: #666; font-size: 10pt; padding: 8px; background-color: #f0f0f0; border-radius: 4px;</string>
+              </property>
+              <property name="wordWrap">
+               <bool>true</bool>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <widget class="QTableWidget" name="conflictTable">
+              <property name="alternatingRowColors">
+               <bool>true</bool>
+              </property>
+              <property name="selectionBehavior">
+               <enum>QAbstractItemView::SelectRows</enum>
+              </property>
+              <column>
+               <property name="text">
+                <string>文件名</string>
+               </property>
+              </column>
+              <column>
+               <property name="text">
+                <string>左侧路径</string>
+               </property>
+              </column>
+              <column>
+               <property name="text">
+                <string>右侧路径</string>
+               </property>
+              </column>
+              <column>
+               <property name="text">
+                <string>选择策略</string>
+               </property>
+              </column>
+             </widget>
+            </item>
+            <item>
+             <layout class="QHBoxLayout" name="horizontalLayout_conflictButtons">
+              <item>
+               <spacer name="horizontalSpacer_conflict">
+                <property name="orientation">
+                 <enum>Qt::Horizontal</enum>
+                </property>
+               </spacer>
+              </item>
+              <item>
+               <widget class="QPushButton" name="previewPlanBtn">
+                <property name="text">
+                 <string>预览计划</string>
+                </property>
+                <property name="minimumSize">
+                 <size>
+                  <width>120</width>
+                  <height>35</height>
+                 </size>
+                </property>
+               </widget>
+              </item>
+              <item>
+               <widget class="QPushButton" name="applyPlanBtn">
+                <property name="text">
+                 <string>执行计划</string>
+                </property>
+                <property name="minimumSize">
+                 <size>
+                  <width>120</width>
+                  <height>35</height>
+                 </size>
+                </property>
+                <property name="styleSheet">
+                 <string>font-weight: bold;</string>
+                </property>
+               </widget>
+              </item>
+             </layout>
+            </item>
+           </layout>
+          </widget>
+          
+          <!-- Tab3: 恢复备份 -->
+          <widget class="QWidget" name="tab_restore">
+           <attribute name="title">
+            <string>恢复备份</string>
+           </attribute>
+           <layout class="QVBoxLayout" name="verticalLayout_restore">
+            <item>
+             <widget class="QLabel" name="label_restoreHelp">
+              <property name="text">
+               <string>说明：从历史版本中恢复文件到指定位置</string>
+              </property>
+              <property name="styleSheet">
+               <string>color: #666; font-size: 10pt; padding: 8px; background-color: #f0f0f0; border-radius: 4px;</string>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <widget class="QPushButton" name="restoreBtn">
+              <property name="text">
+               <string>选择备份文件并恢复</string>
+              </property>
+              <property name="toolTip">
+               <string>从.versions目录选择备份文件恢复</string>
+              </property>
+              <property name="minimumSize">
+               <size>
+                <width>200</width>
+                <height>40</height>
+               </size>
+              </property>
+              <property name="styleSheet">
+               <string>font-size: 11pt;</string>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <widget class="QTextEdit" name="restoreInfoText">
+              <property name="readOnly">
+               <bool>true</bool>
+              </property>
+              <property name="html">
+               <string>&lt;!DOCTYPE HTML PUBLIC &quot;-//W3C//DTD HTML 4.0//EN&quot; &quot;http://www.w3.org/TR/REC-html40/strict.dtd&quot;&gt;
+&lt;html&gt;&lt;head&gt;&lt;meta name=&quot;qrichtext&quot; content=&quot;1&quot; /&gt;&lt;style type=&quot;text/css&quot;&gt;
+p, li { white-space: pre-wrap; }
+&lt;/style&gt;&lt;/head&gt;&lt;body style=&quot; font-family:'SimSun'; font-size:9pt;&quot;&gt;
+&lt;p style=&quot; margin-top:12px; margin-bottom:12px; margin-left:0px; margin-right:0px;&quot;&gt;&lt;span style=&quot; font-weight:600;&quot;&gt;版本恢复功能说明：&lt;/span&gt;&lt;/p&gt;
+&lt;p style=&quot; margin-top:12px; margin-bottom:12px; margin-left:20px; margin-right:0px;&quot;&gt;• 当启用"版本保留"功能时（在任务设置中），系统会在文件被覆盖或删除前自动创建备份&lt;/p&gt;
+&lt;p style=&quot; margin-top:12px; margin-bottom:12px; margin-left:20px; margin-right:0px;&quot;&gt;• 备份文件保存在目标目录的 &lt;span style=&quot; font-family:'Courier New';&quot;&gt;.versions&lt;/span&gt; 隐藏文件夹中&lt;/p&gt;
+&lt;p style=&quot; margin-top:12px; margin-bottom:12px; margin-left:20px; margin-right:0px;&quot;&gt;• 备份文件命名格式：&lt;span style=&quot; font-family:'Courier New';&quot;&gt;原文件名.时间戳.bak&lt;/span&gt;&lt;/p&gt;
+&lt;p style=&quot; margin-top:12px; margin-bottom:12px; margin-left:20px; margin-right:0px;&quot;&gt;• 点击上方按钮选择备份文件，系统会将其恢复到原位置&lt;/p&gt;
+&lt;p style=&quot; margin-top:12px; margin-bottom:12px; margin-left:20px; margin-right:0px;&quot;&gt;• 超过保留天数的备份会被自动清理&lt;/p&gt;
+&lt;/body&gt;&lt;/html&gt;</string>
+              </property>
+             </widget>
+            </item>
+           </layout>
+          </widget>
+          
+          <!-- Tab4: 日志 -->
+          <widget class="QWidget" name="tab_logs">
+           <attribute name="title">
+            <string>日志</string>
+           </attribute>
+           <layout class="QVBoxLayout" name="verticalLayout_logs">
+            <item>
+             <widget class="QTextEdit" name="logTextEdit">
+              <property name="readOnly">
+               <bool>true</bool>
+              </property>
+              <property name="placeholderText">
+               <string>日志信息将显示在这里...</string>
+              </property>
+              <property name="font">
+               <font>
+                <family>Monospace</family>
+                <pointsize>9</pointsize>
+               </font>
+              </property>
+             </widget>
+            </item>
+           </layout>
+          </widget>
+         </widget>
+        </item>
+       </layout>
+      </widget>
+     </widget>
+    </item>
+   </layout>
+  </widget>
+  <widget class="QMenuBar" name="menuBar"/>
+  <widget class="QToolBar" name="mainToolBar"/>
+  <widget class="QStatusBar" name="statusBar"/>
+ </widget>
+ <resources/>
+ <connections/>
+</ui>

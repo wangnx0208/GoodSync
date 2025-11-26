@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>TaskEditorDialog</class>
+ <widget class="QDialog" name="TaskEditorDialog">
+  <property name="windowTitle">
+   <string>编辑任务</string>
+  </property>
+  <layout class="QVBoxLayout" name="verticalLayout">
+   <item>
+    <widget class="QGroupBox" name="groupBox_paths">
+     <property name="title">
+      <string>目录</string>
+     </property>
+     <layout class="QGridLayout" name="gridLayout_paths">
+      <item row="0" column="0"><widget class="QLabel" name="label_src"><property name="text"><string>源目录:</string></property></widget></item>
+      <item row="0" column="1"><widget class="QLineEdit" name="srcEdit"/></item>
+      <item row="1" column="0"><widget class="QLabel" name="label_tgt"><property name="text"><string>目标目录:</string></property></widget></item>
+      <item row="1" column="1"><widget class="QLineEdit" name="tgtEdit"/></item>
+     </layout>
+    </widget>
+   </item>
+   <item>
+    <widget class="QGroupBox" name="groupBox_mode">
+     <property name="title">
+      <string>模式与冲突</string>
+     </property>
+     <layout class="QGridLayout" name="gridLayout_mode">
+      <item row="0" column="0" colspan="2"><widget class="QCheckBox" name="twoWayCheck"><property name="text"><string>双向同步（不传播删除）</string></property></widget></item>
+      <item row="1" column="0"><widget class="QLabel" name="label_strategy"><property name="text"><string>处理方式:</string></property></widget></item>
+      <item row="1" column="1">
+       <widget class="QComboBox" name="conflictCombo">
+        <item><property name="text"><string>较新优先(newer)</string></property></item>
+        <item><property name="text"><string>保留源(left)</string></property></item>
+        <item><property name="text"><string>保留目标(right)</string></property></item>
+       </widget>
+      </item>
+     </layout>
+    </widget>
+   </item>
+   <item>
+    <widget class="QGroupBox" name="groupBox_extra">
+     <property name="title">
+      <string>其他</string>
+     </property>
+     <layout class="QGridLayout" name="gridLayout_extra">
+      <item row="0" column="0"><widget class="QLabel" name="label_version"><property name="text"><string>版本保留天数</string></property></widget></item>
+      <item row="0" column="1"><widget class="QSpinBox" name="versionKeepSpin"><property name="minimum"><number>0</number></property><property name="maximum"><number>365</number></property><property name="value"><number>0</number></property></widget></item>
+      <item row="1" column="0"><widget class="QLabel" name="label_schedule"><property name="text"><string>定时执行</string></property></widget></item>
+      <item row="1" column="1">
+       <widget class="QComboBox" name="scheduleCombo">
+        <item><property name="text"><string>手动执行</string></property></item>
+        <item><property name="text"><string>每5分钟</string></property></item>
+        <item><property name="text"><string>每10分钟</string></property></item>
+        <item><property name="text"><string>每30分钟</string></property></item>
+        <item><property name="text"><string>每小时</string></property></item>
+        <item><property name="text"><string>每天 00:00</string></property></item>
+        <item><property name="text"><string>每天 06:00</string></property></item>
+        <item><property name="text"><string>每天 12:00</string></property></item>
+        <item><property name="text"><string>每天 18:00</string></property></item>
+       </widget>
+      </item>
+     </layout>
+    </widget>
+   </item>
+   <item>
+    <layout class="QHBoxLayout" name="horizontalLayout_buttons">
+     <item><spacer name="horizontalSpacer"><property name="orientation"><enum>Qt::Horizontal</enum></property><property name="sizeHint" stdset="0"><size><width>40</width><height>20</height></size></property></spacer></item>
+     <item><widget class="QPushButton" name="btnOk"><property name="text"><string>确定</string></property></widget></item>
+     <item><widget class="QPushButton" name="btnCancel"><property name="text"><string>取消</string></property></widget></item>
+    </layout>
+   </item>
+  </layout>
+ </widget>
+ <resources/>
+ <connections/>
+</ui>
